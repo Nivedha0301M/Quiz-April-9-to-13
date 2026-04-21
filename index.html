@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Current Affairs Mega Quiz</title>
+<style>
+body { font-family: Arial; margin: 20px; }
+.question { margin-bottom: 20px; padding:10px; border:1px solid #ddd; border-radius:8px;}
+.correct { color: green; }
+.wrong { color: red; }
+button { margin: 5px; padding:6px 10px; }
+</style>
+</head>
+
+<body>
+
+<h2>📚 Current Affairs Quiz (60 Questions)</h2>
+<div id="quiz"></div>
+<h3 id="score"></h3>
+
+<script>
+
+let score = 0;
+let attempted = 0;
+
+const quizData = [
+
+{q:"1. Which authority notified additional institutions as national repositories under the Biological Diversity Act, 2002?",
+options:["SEBI","RBI","NBA","NITI Aayog"],
+answer:2,
+exp:"National Biodiversity Authority (NBA) notifies national repositories under the Biological Diversity Act, 2002."},
+
+{q:"2. Under which section of the Biological Diversity Act are national repositories notified?",
+options:["Section 21","Section 39","Section 45","Section 50"],
+answer:1,
+exp:"Section 39 deals with designation of repositories for biological resources."},
+
+{q:"3. Which of the following is one of the newly notified national repositories?",
+options:["AIIMS","CMLRE","DRDO","ISRO"],
+answer:1,
+exp:"Centre for Marine Living Resources & Ecology (CMLRE) is among notified repositories."},
+
+{q:"4. How many total national repositories exist after recent notification?",
+options:["15","18","20","25"],
+answer:2,
+exp:"Total repositories increased to 20 after new additions."},
+
+{q:"5. Which company became the first Indian FMCG firm to cross ₹1 trillion turnover?",
+options:["ITC","Dabur","Amul","HUL"],
+answer:2,
+exp:"Amul (GCMMF) became India’s first FMCG company to cross ₹1 trillion turnover."},
+
+{q:"6. Amul’s marketing arm is:",
+options:["NABARD","GCMMF","NDDB","FCI"],
+answer:1,
+exp:"Gujarat Cooperative Milk Marketing Federation (GCMMF) markets Amul products."},
+
+{q:"7. Which bank crossed ₹1 lakh crore total business recently?",
+options:["SBI","PNB","Saraswat Cooperative Bank","HDFC Bank"],
+answer:2,
+exp:"Saraswat Cooperative Bank crossed ₹1 lakh crore business milestone."},
+
+{q:"8. Which city’s Regional Passport Office launched Braille services?",
+options:["Delhi","Mumbai","Bhopal","Chennai"],
+answer:2,
+exp:"Bhopal RPO introduced Braille and sign language services."},
+
+{q:"9. DCIL signed MoU with which country’s dockyard?",
+options:["Bangladesh","Sri Lanka","Maldives","Indonesia"],
+answer:1,
+exp:"Dredging Corporation of India signed MoU with Sri Lanka dockyard."},
+
+{q:"10. DCIL headquarters is located in:",
+options:["Chennai","Kochi","Visakhapatnam","Mumbai"],
+answer:2,
+exp:"DCIL HQ is in Visakhapatnam."},
+
+{q:"11. IRDAI sub-panel will review which sector?",
+options:["Life insurance","Crop insurance","Private health insurance","Reinsurance"],
+answer:2,
+exp:"IRDAI formed sub-panel to review private health insurance sector."},
+
+{q:"12. SEBI extended IPO approval validity till:",
+options:["March 2026","June 2026","September 30, 2026","December 2026"],
+answer:2,
+exp:"IPO approval validity extended till September 30, 2026."},
+
+{q:"13. Minimum Public Shareholding requirement is:",
+options:["10%","20%","25%","30%"],
+answer:2,
+exp:"Listed companies must maintain minimum 25% public shareholding."},
+
+{q:"14. ‘bob SAMVAD’ was launched by:",
+options:["SBI","Bank of Baroda","Canara Bank","PNB"],
+answer:1,
+exp:"Bank of Baroda launched AI chatbot ‘bob SAMVAD’."},
+
+{q:"15. ‘bob SAMVAD’ supports how many languages?",
+options:["15","18","22","25"],
+answer:2,
+exp:"Supports 22 Indian languages."},
+
+{q:"16. ‘Promise4Wealth’ is launched by:",
+options:["SBI Life","LIC","Canara HSBC Life Insurance","ICICI Prudential"],
+answer:2,
+exp:"It is a ULIP plan by Canara HSBC Life Insurance."},
+
+{q:"17. DBS Aspire banking targets:",
+options:["Farmers","Students","Emerging affluent","MSMEs"],
+answer:2,
+exp:"DBS Aspire targets emerging affluent customers."},
+
+{q:"18. Minimum relationship value for DBS Aspire:",
+options:["₹5 lakh","₹10 lakh","₹15 lakh","₹20 lakh"],
+answer:1,
+exp:"Minimum ₹10 lakh relationship value required."},
+
+{q:"19. GeM stands for:",
+options:["Government e-Marketplace","Global e-Market","General Market Exchange","Goods e-Management"],
+answer:0,
+exp:"GeM = Government e-Marketplace."},
+
+{q:"20. A unicorn company has valuation of:",
+options:["$100 million","$500 million","$1 billion","$10 billion"],
+answer:2,
+exp:"Unicorn = startup valued at $1 billion or more."},
+
+{q:"21. International Romani Day is observed on:",
+options:["April 5","April 8","April 10","April 12"],
+answer:1,
+exp:"Observed on April 8 annually."},
+
+{q:"22. SEBI became statutory body in:",
+options:["1988","1990","1992","1995"],
+answer:2,
+exp:"SEBI Act, 1992 gave statutory powers."},
+
+{q:"23. Bank of Baroda established in:",
+options:["1905","1908","1911","1920"],
+answer:1,
+exp:"Established in 1908."},
+
+{q:"24. Punjab National Bank established in:",
+options:["1885","1890","1894","1901"],
+answer:2,
+exp:"Established in 1894."},
+
+{q:"25. DBS Bank originated in:",
+options:["India","Singapore","USA","UK"],
+answer:1,
+exp:"DBS is Singapore-based bank."},
+
+{q:"26. The Cabinet approved hydroelectric projects in:",
+options:["Sikkim","Arunachal Pradesh","Himachal Pradesh","Uttarakhand"],
+answer:1,
+exp:"Projects approved in Arunachal Pradesh."},
+
+{q:"27. Total cost of hydro projects:",
+options:["₹35,000 crore","₹38,500 crore","₹40,175 crore","₹42,000 crore"],
+answer:2,
+exp:"Total cost ₹40,175 crore."},
+
+{q:"28. Capacity of Kalai-II project:",
+options:["1000 MW","1100 MW","1200 MW","1250 MW"],
+answer:2,
+exp:"Capacity is 1200 MW."},
+
+{q:"29. NBS approved for which season?",
+options:["Rabi","Kharif","Zaid","Annual"],
+answer:1,
+exp:"Kharif season 2026."},
+
+{q:"30. NBS budget:",
+options:["₹38,000 crore","₹40,500 crore","₹41,533.81 crore","₹43,200 crore"],
+answer:2,
+exp:"₹41,533.81 crore allocated."},
+
+{q:"31. Jaipur Metro Phase-II length:",
+options:["35 km","38 km","41 km","45 km"],
+answer:2,
+exp:"Length is 41 km."},
+
+{q:"32. Skills Outcomes Fund anchored by:",
+options:["NSDC","NITI Aayog","Finance Ministry","RBI"],
+answer:0,
+exp:"Anchored by National Skill Development Corporation."},
+
+{q:"33. Women credit share:",
+options:["22%","24%","26%","30%"],
+answer:2,
+exp:"Women hold 26% credit share."},
+
+{q:"34. Mission Mausam launched in:",
+options:["2023","2024","2025","2026"],
+answer:2,
+exp:"Launched in 2025."},
+
+{q:"35. Aluminium Bharat launched by:",
+options:["CII","ALEMAI","FICCI","Mines Ministry"],
+answer:1,
+exp:"Launched by Aluminium Extrusion Manufacturers Association of India."},
+
+{q:"36. NTPC MoU partner:",
+options:["Siemens","GE","EDF","Toshiba"],
+answer:2,
+exp:"Électricité de France (EDF)."},
+
+{q:"37. DSR saves water:",
+options:["10–15%","15–20%","20–30%","30–40%"],
+answer:2,
+exp:"Direct Seeding of Rice saves 20–30% water."},
+
+{q:"38. Repo rate:",
+options:["5.00%","5.25%","5.50%","5.75%"],
+answer:1,
+exp:"Repo rate is 5.25%."},
+
+{q:"39. GDP forecast:",
+options:["6.5%","6.7%","6.9%","7.1%"],
+answer:2,
+exp:"GDP forecast revised to 6.9%."},
+
+{q:"40. CPI inflation:",
+options:["4.2%","4.4%","4.6%","4.8%"],
+answer:2,
+exp:"Projected at 4.6%."},
+
+{q:"41. CRPF Valour Day marks:",
+options:["Kargil","Rezang La","Sardar Post","Vijay"],
+answer:2,
+exp:"Commemorates Battle of Sardar Post."},
+
+{q:"42. CRPF Day observed on:",
+options:["Apr 7","Apr 8","Apr 9","Apr 10"],
+answer:2,
+exp:"Observed on April 9."},
+
+{q:"43. Robot Nila deployed in:",
+options:["Lakshadweep","Andaman","Puducherry","Chandigarh"],
+answer:2,
+exp:"Deployed in Puducherry."},
+
+{q:"44. NITI Aayog established in:",
+options:["2012","2014","2015","2017"],
+answer:2,
+exp:"Established in 2015."},
+
+{q:"45. NTPC established in:",
+options:["1970","1973","1975","1978"],
+answer:2,
+exp:"Established in 1975."},
+
+{q:"46. ICAR established in:",
+options:["1925","1927","1929","1931"],
+answer:2,
+exp:"Established in 1929."},
+
+{q:"47. MUDRA Yojana launched on:",
+options:["8 April 2014","8 April 2015","8 May 2015","1 April 2016"],
+answer:1,
+exp:"Launched on April 8, 2015."},
+
+{q:"48. MUDRA aim:",
+options:["Agri subsidy","Micro loans","Exports","Large industry"],
+answer:1,
+exp:"Provides collateral-free loans to micro entrepreneurs."},
+
+{q:"49. NPS launched in:",
+options:["2004","2005","2006","2007"],
+answer:0,
+exp:"Launched in 2004 for govt employees."},
+
+{q:"50. Arogya Van initiative by:",
+options:["MoEF","NHAI","FSI","ICFRE"],
+answer:1,
+exp:"Launched by National Highways Authority of India."},
+
+{q:"51. FIU-IND established in:",
+options:["2002","2003","2004","2005"],
+answer:2,
+exp:"Established in 2004."},
+
+{q:"52. Cyclone-IV exercise with:",
+options:["France","Egypt","Israel","UAE"],
+answer:1,
+exp:"India-Egypt joint exercise."},
+
+{q:"53. India tech funding rank:",
+options:["2nd","3rd","4th","5th"],
+answer:2,
+exp:"India ranked 4th globally."},
+
+{q:"54. Axis Bank onboarded by:",
+options:["NPCI","NBBL","RBI","SEBI"],
+answer:1,
+exp:"Onboarded by NPCI Bharat BillPay Limited."},
+
+{q:"55. SMART SAVE ACCOUNT launched by:",
+options:["SIB","CSB Bank","Federal","Karnataka Bank"],
+answer:1,
+exp:"Launched by CSB Bank."},
+
+{q:"56. ISRO test IADT-02 for:",
+options:["Chandrayaan","Gaganyaan","Aditya","Mars"],
+answer:1,
+exp:"For Gaganyaan mission."},
+
+{q:"57. Muse Spark launched by:",
+options:["Google","Meta","Amazon","Microsoft"],
+answer:1,
+exp:"Meta launched Muse Spark AI."},
+
+{q:"58. World Homeopathy Day:",
+options:["Apr 8","Apr 9","Apr 10","Apr 11"],
+answer:2,
+exp:"Observed on April 10."},
+
+{q:"59. Aikam located in:",
+options:["Karnataka","Telangana","Maharashtra","TN"],
+answer:1,
+exp:"Located in Telangana."},
+
+{q:"60. Deakin MoU purpose:",
+options:["Defence","AI innovation","Agri","Space"],
+answer:1,
+exp:"Focus on AI innovation and skilling."}
+
+];
+
+const quizDiv = document.getElementById("quiz");
+
+quizData.forEach((item) => {
+
+let qDiv = document.createElement("div");
+qDiv.classList.add("question");
+
+let qText = document.createElement("p");
+qText.innerHTML = item.q;
+qDiv.appendChild(qText);
+
+item.options.forEach((opt, i) => {
+
+let btn = document.createElement("button");
+btn.innerHTML = opt;
+
+btn.onclick = function(){
+
+if(btn.disabled) return;
+
+attempted++;
+
+let result = document.createElement("p");
+
+if(i === item.answer){
+score++;
+result.innerHTML = "✅ Correct! <br>Explanation: " + item.exp;
+result.className = "correct";
+}else{
+result.innerHTML = "❌ Wrong! Correct: " + item.options[item.answer] + "<br>Explanation: " + item.exp;
+result.className = "wrong";
+}
+
+qDiv.appendChild(result);
+
+document.getElementById("score").innerHTML = "Score: " + score + " / " + attempted;
+
+Array.from(qDiv.getElementsByTagName("button")).forEach(b => b.disabled = true);
+
+};
+
+qDiv.appendChild(btn);
+
+});
+
+quizDiv.appendChild(qDiv);
+
+});
+
+</script>
+
+</body>
+</html>
